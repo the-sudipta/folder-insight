@@ -1,0 +1,9 @@
+# Ignore dependency directories
+**/node_modules/
+vscode-extension/node_modules/
+
+# Optional but recommended for your VS Code extension project:
+dist/
+out/
+.vscode-test/
+*.log

@@ -1,0 +1,151 @@
+{
+  "name": "folder-insight",
+  "displayName": "Folder Insight",
+  "description": "Automatically showcases folder_description.md when navigating project directories.",
+  "version": "0.0.1",
+  "publisher": "folder-insight",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/folder-insight.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/folder-insight/issues"
+  },
+  "homepage": "https://github.com/your-username/folder-insight#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "folder documentation",
+    "markdown",
+    "explorer",
+    "folder notes",
+    "developer documentation",
+    "project navigation"
+  ],
+  "extensionDependencies": [
+    "PKief.material-icon-theme"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:folderInsightTree",
+    "onView:folderInsightExplorerTree",
+    "onCommand:folder-insight.openDescription",
+    "onCommand:folder-insight.refreshTree"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "folder-insight.openDescription",
+        "title": "Folder Insight: Open Description File"
+      },
+      {
+        "command": "folder-insight.refreshTree",
+        "title": "Folder Insight: Refresh",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "folderInsight",
+          "title": "Folder Insight",
+          "icon": "resources/folder-insight.svg"
+        }
+      ]
+    },
+    "views": {
+      "folderInsight": [
+        {
+          "id": "folderInsightTree",
+          "name": "Notes"
+        }
+      ],
+      "explorer": [
+        {
+          "id": "folderInsightExplorerTree",
+          "name": "Folder Insight Notes"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Folder Insight",
+      "properties": {
+        "folderInsight.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open folder_description.md and its Markdown preview when a Folder Insight folder is selected."
+        },
+        "folderInsight.previewToSide": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the Markdown preview beside the folder_description.md editor."
+        },
+        "folderInsight.descriptionFileName": {
+          "type": "string",
+          "default": "folder_description.md",
+          "description": "The Markdown file name that Folder Insight opens inside selected folders."
+        },
+        "folderInsight.excludedFolders": {
+          "type": "array",
+          "default": [
+            ".git",
+            "node_modules",
+            "dist",
+            "out",
+            ".vscode-test"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Folder names hidden from the Folder Insight tree."
+        }
+      }
+    },
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "folder-insight.openDescription",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation"
+        },
+        {
+          "command": "folder-insight.openDescription",
+          "when": "resourceFilename == folder_description.md",
+          "group": "navigation"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "folder-insight.refreshTree",
+          "when": "view == folderInsightTree || view == folderInsightExplorerTree",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "node esbuild.js",
+    "watch:tsc": "tsc --noEmit --watch --preserveWatchOutput",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch-tests": "tsc --noEmit --watch --preserveWatchOutput",
+    "watch": "node esbuild.js --watch",
+    "package": "node esbuild.js --production",
+    "vsix": "node -e \"require('fs').mkdirSync('releases',{recursive:true})\" && vsce package --out releases/folder-insight.vsix",
+    "publish:marketplace": "npm run package && vsce publish"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^25.9.1",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.1",
+    "esbuild": "^0.27.3",
+    "typescript": "^6.0.3"
+  }
+}
