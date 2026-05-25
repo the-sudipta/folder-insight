@@ -3,16 +3,16 @@
   "displayName": "Folder Insight",
   "description": "Automatically showcases folder_description.md when navigating project directories.",
   "version": "0.0.1",
-  "publisher": "folder-insight",
+  "publisher": "Sudipta Kumar Das",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/folder-insight.git"
+    "url": "https://github.com/the-sudipta/folder-insight.git"
   },
   "bugs": {
-    "url": "https://github.com/your-username/folder-insight/issues"
+    "url": "https://github.com/the-sudipta/folder-insight/issues"
   },
-  "homepage": "https://github.com/your-username/folder-insight#readme",
+  "homepage": "https://github.com/the-sudipta/folder-insight#readme",
   "engines": {
     "vscode": "^1.85.0"
   },
