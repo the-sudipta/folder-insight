@@ -1,5 +1,6 @@
-# Folder Insight
-
+<div align="center">
+<h1>Folder Insight</h1>
+</div>
 Folder Insight is a documentation-first navigation toolkit for developers. It helps teams keep folder-level context close to the code by opening a folder's `folder_description.md` exactly when a developer needs it.
 
 The repository is designed to contain two editor extensions with the same core idea:
